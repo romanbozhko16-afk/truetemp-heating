@@ -193,7 +193,7 @@ export function CraftsmanshipGallery() {
                 }}
                 className="group cursor-pointer space-y-4"
               >
-                <div className="relative overflow-hidden bg-[#1a1c20] aspect-[4/3] lg:aspect-auto lg:h-[430px]">
+                <div className="relative overflow-hidden bg-[#1a1c20] aspect-[4/3]">
                   <ParallaxImage
                     src={item.src}
                     alt={item.alt}
