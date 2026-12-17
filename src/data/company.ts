@@ -99,8 +99,8 @@ export const SERVICES: ServiceItem[] = [
     summary: 'Accurate troubleshooting for heat pumps, furnaces, A/C units, and air handlers.',
     description:
       'When your system stops heating or cooling, you need clear answers without sales pressure. We test electrical loads, refrigerant pressures, and airflow to fix the true root cause with transparent pricing before work begins.',
-    image: '/images/hvac-craft.jpg',
-    imageCaption: 'FIG. 04 / PRECISION REFRIGERANT MANIFOLD & MECHANICAL SERVICE',
+    image: '/images/hvac-diagnostics.jpg',
+    imageCaption: 'FIG. 04 / DIGITAL REFRIGERANT DIAGNOSTICS & SERVICE VALVE TESTING',
     specs: [
       { label: 'Brands', value: 'All Major HVAC Brands' },
       { label: 'Diagnostics', value: 'Digital Pressure & Load' },
