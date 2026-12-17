@@ -42,7 +42,7 @@ export function EstimateModal({
   }, [open, onClose])
 
   const fieldClass =
-    'w-full bg-transparent border-b border-[#cbc5ba] py-3 text-[15px] text-[#111214] placeholder:text-[#9a948a] focus:outline-none focus:border-[#c57d4b] transition-colors'
+    'w-full bg-transparent border-b border-[#cbc5ba] py-3 text-[15px] text-[#111214] placeholder:text-[#9a948a] focus:outline-none focus:border-[var(--accent)] transition-colors'
 
   return (
     <AnimatePresence>
@@ -73,7 +73,7 @@ export function EstimateModal({
 
             {done ? (
               <div className="py-6 space-y-5">
-                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9e5d30]">
+                <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent-text-dark)]">
                   Estimate Scheduled
                 </div>
                 <h3 className="text-3xl font-normal tracking-[-0.02em] text-[#111214]">
@@ -85,7 +85,7 @@ export function EstimateModal({
                 </p>
                 <button
                   onClick={onClose}
-                  className="cursor-pointer px-7 py-3.5 bg-[#111214] hover:bg-[#c57d4b] text-[#f3f1ec] text-xs font-medium uppercase tracking-[0.12em] transition-colors"
+                  className="cursor-pointer px-7 py-3.5 bg-[#111214] hover:bg-[var(--accent)] text-[#f3f1ec] text-xs font-medium uppercase tracking-[0.12em] transition-colors"
                 >
                   Return to Site
                 </button>
@@ -183,7 +183,7 @@ export function EstimateModal({
                     name="service"
                     value={service}
                     onChange={(e) => setService(e.target.value)}
-                    className="w-full bg-[#f3f1ec] border-b border-[#cbc5ba] py-3 text-[15px] text-[#111214] focus:outline-none focus:border-[#c57d4b]"
+                    className="w-full bg-[#f3f1ec] border-b border-[#cbc5ba] py-3 text-[15px] text-[#111214] focus:outline-none focus:border-[var(--accent)]"
                   >
                     <option value="Heat Pump Installation">Heat Pump Installation</option>
                     <option value="Air Conditioning">Air Conditioning</option>

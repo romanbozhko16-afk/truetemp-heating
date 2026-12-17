@@ -23,26 +23,41 @@ export function EditorialManifesto() {
   return (
     <section id="philosophy" className="bg-[#f3f1ec] text-[#111214] py-24 sm:py-32">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10">
-        {/* Top Editorial Intro Row */}
+        {/* Top Editorial Intro Row with clear headline matching every other section */}
         <div className="grid lg:grid-cols-12 gap-8 pb-16 border-b border-[#dad5cb]">
-          <div className="lg:col-span-3">
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#6d6a63]">
+          <div className="lg:col-span-3 space-y-2">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--accent-text-dark)] transition-colors duration-500 block">
               01 / Philosophy
             </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7a756c] block">
+              Quality Comes First
+            </span>
           </div>
+
           <div className="lg:col-span-9 space-y-6">
             <RevealMask>
-              <h2 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-normal tracking-[-0.03em] leading-[1.08] text-[#111214] max-w-4xl">
-                The finest climate system is the one you feel,{' '}
-                <span className="font-serif italic text-[#5c5952]">and never hear.</span>
+              <h2 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-normal tracking-[-0.03em] leading-[1.06] text-[#111214] max-w-4xl">
+                Built for Quiet,{' '}
+                <span className="font-serif italic text-[#5c5952]">Year-Round Comfort.</span>
               </h2>
             </RevealMask>
+
             <motion.p
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.7, delay: 0.12 }}
-              className="text-[16px] sm:text-[17px] text-[#4b4944] max-w-2xl leading-[1.75] font-light"
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="text-[16px] sm:text-[18px] text-[#2c2a26] max-w-2xl leading-[1.7] font-normal"
+            >
+              The finest climate system is the one you feel, and never hear.
+            </motion.p>
+
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.7, delay: 0.18 }}
+              className="text-[15px] sm:text-[16px] text-[#55524c] max-w-2xl leading-[1.75] font-light"
             >
               Pacific Northwest homes face damp winter freezes and increasingly hot summers.
               Lasting comfort depends on accurate sizing, clean ductwork, and reliable equipment
@@ -64,21 +79,20 @@ export function EditorialManifesto() {
           </figcaption>
         </figure>
 
-        {/* Three Engineering Principles with organic copper hover sweep */}
+        {/* Three Engineering Principles with dynamic HEAT/COOL accent hover sweep */}
         <div className="grid md:grid-cols-3 gap-10 lg:gap-12 pt-4">
           {PRINCIPLES.map((item, idx) => (
             <motion.div
               key={item.num}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.65, delay: idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="group relative border-t border-[#d6d1c7] pt-6 space-y-3"
             >
-              {/* Animated copper top hairline on hover */}
-              <span className="pointer-events-none absolute top-[-1px] left-0 h-[1.5px] w-full bg-[#c57d4b] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" />
+              <span className="pointer-events-none absolute top-[-1px] left-0 h-[1.5px] w-full bg-[var(--accent)] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" />
 
-              <div className="font-mono text-[11px] text-[#857f75] group-hover:text-[#b56d3b] tracking-[0.14em] transition-colors duration-300">
+              <div className="font-mono text-[11px] text-[#857f75] group-hover:text-[var(--accent-text-dark)] tracking-[0.14em] transition-colors duration-300">
                 {item.num}
               </div>
               <h3 className="text-xl font-medium tracking-[-0.02em] text-[#111214] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5">

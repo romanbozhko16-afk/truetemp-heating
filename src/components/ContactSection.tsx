@@ -61,7 +61,7 @@ export function ContactSection({ prefillService, prefillSummary }: ContactSectio
   }
 
   const inputClass =
-    'w-full bg-transparent border-b border-white/20 py-3.5 text-[15px] text-[#f3f1ec] placeholder:text-[#5c5a55] focus:outline-none focus:border-[#c57d4b] transition-colors duration-300'
+    'w-full bg-transparent border-b border-white/20 py-3.5 text-[15px] text-[#f3f1ec] placeholder:text-[#5c5a55] focus:outline-none focus:border-[var(--accent)] transition-colors duration-300'
 
   return (
     <section id="contact" className="bg-[#0a0b0d] text-[#f3f1ec] py-24 sm:py-32">
@@ -93,19 +93,19 @@ export function ContactSection({ prefillService, prefillSummary }: ContactSectio
                 <div className="flex items-center gap-4 mt-1">
                   <a
                     href={COMPANY.phoneHref}
-                    className="inline-block font-mono text-2xl text-[#f3f1ec] hover:text-[#c57d4b] transition-colors"
+                    className="inline-block font-mono text-2xl text-[#f3f1ec] hover:text-[var(--accent-light)] transition-colors"
                   >
                     {COMPANY.phoneDisplay}
                   </a>
                   <button
                     type="button"
                     onClick={handleCopyPhone}
-                    className="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 border border-white/15 hover:border-[#c57d4b] font-mono text-[10px] uppercase tracking-[0.12em] text-[#b3aba2] hover:text-[#f3f1ec] transition-colors"
+                    className="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 border border-white/15 hover:border-[var(--accent)] font-mono text-[10px] uppercase tracking-[0.12em] text-[#b3aba2] hover:text-[#f3f1ec] transition-colors"
                     aria-label="Copy phone number"
                   >
                     {copiedPhone ? (
                       <>
-                        <Check className="w-3 h-3 text-[#c57d4b]" />
+                        <Check className="w-3 h-3 text-[var(--accent-light)]" />
                         <span>Copied</span>
                       </>
                     ) : (
@@ -145,7 +145,7 @@ export function ContactSection({ prefillService, prefillSummary }: ContactSectio
           <div className="lg:col-span-7 border-t border-white/[0.1] pt-10 lg:border-t-0 lg:pt-0">
             {submitted ? (
               <div className="border border-white/15 p-10 sm:p-14 space-y-6">
-                <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#c57d4b]">
+                <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--accent-light)]">
                   Appointment Request Received
                 </div>
                 <h3 className="text-3xl font-normal tracking-[-0.02em] text-[#f3f1ec]">
@@ -159,7 +159,7 @@ export function ContactSection({ prefillService, prefillSummary }: ContactSectio
                 <div className="pt-4 flex flex-wrap items-center gap-5">
                   <a
                     href={COMPANY.phoneHref}
-                    className="font-mono text-xs uppercase tracking-[0.12em] text-[#f3f1ec] border-b border-white/40 pb-1 hover:text-[#c57d4b] hover:border-[#c57d4b] transition-colors"
+                    className="font-mono text-xs uppercase tracking-[0.12em] text-[#f3f1ec] border-b border-white/40 pb-1 hover:text-[var(--accent-light)] hover:border-[var(--accent-light)] transition-colors"
                   >
                     Need immediate help? Call {COMPANY.phoneDisplay}
                   </a>
@@ -260,7 +260,7 @@ export function ContactSection({ prefillService, prefillSummary }: ContactSectio
                     name="service"
                     value={service}
                     onChange={(e) => setService(e.target.value)}
-                    className="w-full bg-[#0a0b0d] border-b border-white/20 py-3.5 text-[15px] text-[#f3f1ec] focus:outline-none focus:border-[#c57d4b] transition-colors"
+                    className="w-full bg-[#0a0b0d] border-b border-white/20 py-3.5 text-[15px] text-[#f3f1ec] focus:outline-none focus:border-[var(--accent)] transition-colors"
                   >
                     <option value="Heat Pump Installation">Heat Pump Installation</option>
                     <option value="Air Conditioning">Air Conditioning</option>

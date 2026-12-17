@@ -20,8 +20,8 @@ export function ScrollProgressBar() {
 
   return (
     <motion.div
-      style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-[2px] bg-[#c57d4b] origin-left z-[60] pointer-events-none"
+      style={{ scaleX, backgroundColor: 'var(--accent)' }}
+      className="fixed top-0 left-0 right-0 h-[2px] origin-left z-[60] pointer-events-none transition-colors duration-500"
     />
   )
 }
@@ -85,7 +85,7 @@ export function AmbientLightBeam() {
         className="w-[460px] h-[460px] rounded-full"
         style={{
           background:
-            'radial-gradient(circle, rgba(226, 178, 132, 0.11) 0%, rgba(212, 152, 98, 0.045) 36%, rgba(212, 152, 98, 0) 70%)',
+            'radial-gradient(circle, var(--beam-core) 0%, var(--beam-mid) 36%, transparent 70%)',
         }}
       />
 
@@ -99,7 +99,7 @@ export function AmbientLightBeam() {
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] h-[90px] -rotate-[28deg] blur-2xl"
         style={{
           background:
-            'linear-gradient(90deg, rgba(245, 224, 198, 0) 0%, rgba(245, 214, 180, 0.14) 50%, rgba(245, 224, 198, 0) 100%)',
+            'linear-gradient(90deg, transparent 0%, var(--beam-ray) 50%, transparent 100%)',
         }}
       />
     </motion.div>
@@ -147,22 +147,22 @@ export function MagneticButton({
     y.set(0)
   }
 
-  const variantClasses = {
-    light:
-      'bg-[#f3f1ec] text-[#0a0b0d] border border-[#f3f1ec] hover:text-[#f3f1ec]',
-    dark:
-      'bg-[#111214] text-[#f3f1ec] border border-[#111214] hover:text-[#111214]',
-    'outline-light':
-      'bg-transparent text-[#f3f1ec] border border-white/20 hover:border-[#f3f1ec] hover:text-[#0a0b0d]',
-    'outline-dark':
-      'bg-transparent text-[#111214] border border-[#111214]/25 hover:border-[#111214] hover:text-[#f3f1ec]',
+  const sweepBg = {
+    light: 'bg-[var(--accent)]',
+    dark: 'bg-[var(--accent)]',
+    'outline-light': 'bg-[var(--accent)]',
+    'outline-dark': 'bg-[var(--accent)]',
   }[variant]
 
-  const sweepBg = {
-    light: 'bg-[#c57d4b]',
-    dark: 'bg-[#c57d4b]',
-    'outline-light': 'bg-[#f3f1ec]',
-    'outline-dark': 'bg-[#111214]',
+  const variantClasses = {
+    light:
+      'bg-[#f3f1ec] text-[#0a0b0d] border border-[#f3f1ec] hover:border-[var(--accent)] hover:text-[#f3f1ec]',
+    dark:
+      'bg-[#111214] text-[#f3f1ec] border border-[#111214] hover:border-[var(--accent)] hover:text-[#f3f1ec]',
+    'outline-light':
+      'bg-transparent text-[#f3f1ec] border border-white/20 hover:border-[var(--accent)] hover:text-[#f3f1ec]',
+    'outline-dark':
+      'bg-transparent text-[#111214] border border-[#111214]/25 hover:border-[var(--accent)] hover:text-[#f3f1ec]',
   }[variant]
 
   const innerContent = (
@@ -372,7 +372,7 @@ export function AnimatedNumber({
 }
 
 /**
- * Masked editorial headline reveal on scroll.
+ * Safe masked editorial headline reveal on scroll.
  */
 export function RevealMask({
   children,
@@ -386,11 +386,11 @@ export function RevealMask({
   return (
     <div className={`overflow-hidden ${className}`}>
       <motion.div
-        initial={{ y: '100%', opacity: 0.2 }}
+        initial={{ y: '34%', opacity: 0 }}
         whileInView={{ y: '0%', opacity: 1 }}
-        viewport={{ once: true, margin: '-40px' }}
+        viewport={{ once: true, amount: 0.1 }}
         transition={{
-          duration: 0.8,
+          duration: 0.72,
           delay,
           ease: [0.16, 1, 0.3, 1],
         }}

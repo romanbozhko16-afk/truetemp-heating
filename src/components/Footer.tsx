@@ -20,7 +20,7 @@ export function Footer() {
           <div className="flex flex-wrap items-center gap-x-8 gap-y-2 font-mono text-[11px] uppercase tracking-[0.12em]">
             <a
               href={COMPANY.phoneHref}
-              className="text-[#d6d3cb] hover:text-[#c57d4b] transition-colors"
+              className="text-[#d6d3cb] hover:text-[var(--accent-light)] transition-colors"
             >
               {COMPANY.phoneDisplay}
             </a>
@@ -31,7 +31,7 @@ export function Footer() {
               href={COMPANY.instagram}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-1.5 text-[#d6d3cb] hover:text-[#c57d4b] transition-colors"
+              className="group inline-flex items-center gap-1.5 text-[#d6d3cb] hover:text-[var(--accent-light)] transition-colors"
             >
               <span>Instagram {COMPANY.instagramHandle}</span>
               <KineticArrow className="w-3.5 h-3.5" />

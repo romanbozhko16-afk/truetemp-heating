@@ -34,8 +34,8 @@ export function ProcessAndArea() {
                 transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="group relative border-t border-[#cbc5ba] pt-6 space-y-3"
               >
-                <span className="pointer-events-none absolute top-[-1px] left-0 h-[1.5px] w-full bg-[#c57d4b] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" />
-                <div className="font-mono text-xs text-[#7c776e] group-hover:text-[#b56d3b] transition-colors">
+                <span className="pointer-events-none absolute top-[-1px] left-0 h-[1.5px] w-full bg-[var(--accent)] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]" />
+                <div className="font-mono text-xs text-[#7c776e] group-hover:text-[var(--accent-text-dark)] transition-colors">
                   {item.step}
                 </div>
                 <h3 className="text-lg font-medium tracking-[-0.02em] text-[#111214] transition-transform duration-300 group-hover:translate-x-1">
@@ -69,10 +69,10 @@ export function ProcessAndArea() {
               {COMPANY.serviceAreas.map(({ city, distance }) => (
                 <div
                   key={city}
-                  className="group flex items-center justify-between py-2.5 border-b border-[#d4cec3] hover:border-[#c57d4b] transition-colors duration-300"
+                  className="group flex items-center justify-between py-2.5 border-b border-[#d4cec3] hover:border-[var(--accent)] transition-colors duration-300"
                 >
                   <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#2c2a26] transition-transform duration-300 group-hover:translate-x-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#c57d4b] scale-0 group-hover:scale-100 transition-transform duration-300" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] scale-0 group-hover:scale-100 transition-transform duration-300" />
                     {city}
                   </span>
                   <span className="font-mono text-[10px] text-[#857f75] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -116,7 +116,7 @@ export function ProcessAndArea() {
                 href={COMPANY.instagram}
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-1.5 text-sm text-[#111214] border-b border-[#111214] pb-0.5 hover:text-[#b56d3b] hover:border-[#b56d3b] transition-colors"
+                className="group inline-flex items-center gap-1.5 text-sm text-[#111214] border-b border-[#111214] pb-0.5 hover:text-[var(--accent-text-dark)] hover:border-[var(--accent-text-dark)] transition-colors"
               >
                 <span>{COMPANY.instagramHandle}</span>
                 <KineticArrow className="w-3.5 h-3.5" />

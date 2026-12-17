@@ -46,7 +46,7 @@ export function Navbar({ onOpenEstimate }: NavbarProps) {
             <span className="text-[15px] font-semibold tracking-[0.22em] text-[#f3f1ec] uppercase">
               Truetemp
             </span>
-            <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-[#c57d4b] mt-1">
+            <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-[var(--accent)] transition-colors duration-500 mt-1">
               Quality Comes First
             </span>
           </div>
@@ -75,7 +75,7 @@ export function Navbar({ onOpenEstimate }: NavbarProps) {
                   {link.label}
                 </span>
               </span>
-              <span className="absolute left-0 bottom-0 h-px w-full bg-[#c57d4b] origin-right scale-x-0 group-hover:origin-left group-hover:scale-x-100 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" />
+              <span className="absolute left-0 bottom-0 h-px w-full bg-[var(--accent)] origin-right scale-x-0 group-hover:origin-left group-hover:scale-x-100 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]" />
             </a>
           ))}
         </nav>
@@ -86,7 +86,7 @@ export function Navbar({ onOpenEstimate }: NavbarProps) {
             href={COMPANY.phoneHref}
             className="group inline-flex items-center gap-2 font-mono text-[12px] tracking-[0.06em] text-[#d6d3cb] hover:text-white transition-colors"
           >
-            <Phone className="w-3.5 h-3.5 text-[#c57d4b] transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
+            <Phone className="w-3.5 h-3.5 text-[var(--accent)] transition-all duration-300 group-hover:rotate-12 group-hover:scale-110" />
             <span>{COMPANY.phoneDisplay}</span>
           </a>
           <MagneticButton
@@ -136,7 +136,7 @@ export function Navbar({ onOpenEstimate }: NavbarProps) {
                   href={COMPANY.phoneHref}
                   className="inline-flex items-center gap-2 font-mono text-sm text-[#f3f1ec] py-2"
                 >
-                  <Phone className="w-4 h-4 text-[#c57d4b]" />
+                  <Phone className="w-4 h-4 text-[var(--accent)]" />
                   {COMPANY.phoneDisplay}
                 </a>
                 <button

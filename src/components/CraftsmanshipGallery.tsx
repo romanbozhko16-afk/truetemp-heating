@@ -41,11 +41,11 @@ export function CraftsmanshipGallery() {
               alt="Matte anthracite inverter heat pump neatly installed on a poured concrete pad next to dark cedar siding"
               className="bg-[#1a1c20] aspect-[4/3]"
             />
-            <figcaption className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-white/[0.08] group-hover:border-[#c57d4b]/50 transition-colors duration-500">
+            <figcaption className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-white/[0.08] group-hover:border-[var(--accent)]/60 transition-colors duration-500">
               <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9a9892]">
                 PLATE A / EXTERIOR CONDENSER &amp; CLEAN LINE-SET ROUTING
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#c57d4b]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)] transition-colors duration-500">
                 MAPLE VALLEY, WA
               </span>
             </figcaption>
@@ -58,7 +58,7 @@ export function CraftsmanshipGallery() {
                 alt="Brushed stainless steel ductwork and precision copper manifold inside a modern mechanical room"
                 className="bg-[#1a1c20] aspect-[4/3]"
               />
-              <figcaption className="pt-2 border-t border-white/[0.08] group-hover:border-[#c57d4b]/50 transition-colors duration-500 font-mono text-[10px] uppercase tracking-[0.16em] text-[#9a9892]">
+              <figcaption className="pt-2 border-t border-white/[0.08] group-hover:border-[var(--accent)]/60 transition-colors duration-500 font-mono text-[10px] uppercase tracking-[0.16em] text-[#9a9892]">
                 PLATE B / SEALED SHEET-METAL DUCTWORK &amp; COPPER MANIFOLD
               </figcaption>
             </div>
@@ -66,7 +66,7 @@ export function CraftsmanshipGallery() {
             {/* Verified Commitment Metrics with hover copper underline */}
             <div className="grid grid-cols-2 gap-6 pt-6 border-t border-white/[0.09]">
               <div className="group/stat relative pt-1">
-                <div className="font-mono text-2xl sm:text-3xl font-normal text-[#f3f1ec] group-hover/stat:text-[#c57d4b] transition-colors duration-300">
+                <div className="font-mono text-2xl sm:text-3xl font-normal text-[#f3f1ec] group-hover/stat:text-[var(--accent)] transition-colors duration-300">
                   $0
                 </div>
                 <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8d8a84] mt-1.5">
@@ -74,7 +74,7 @@ export function CraftsmanshipGallery() {
                 </div>
               </div>
               <div className="group/stat relative pt-1">
-                <div className="font-mono text-2xl sm:text-3xl font-normal text-[#f3f1ec] group-hover/stat:text-[#c57d4b] transition-colors duration-300">
+                <div className="font-mono text-2xl sm:text-3xl font-normal text-[#f3f1ec] group-hover/stat:text-[var(--accent)] transition-colors duration-300">
                   WA L&amp;I
                 </div>
                 <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8d8a84] mt-1.5">

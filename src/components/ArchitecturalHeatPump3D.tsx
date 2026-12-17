@@ -1304,7 +1304,7 @@ export function ArchitecturalHeatPump3D({
     <div
       ref={containerRef}
       data-cursor="drag"
-      className="relative w-full h-full min-h-[460px] select-none touch-none overflow-hidden"
+      className="relative w-full h-full min-h-[380px] select-none touch-none overflow-hidden"
       aria-label="Interactive Architectural 3D Inverter Heat Pump"
     >
       {/* Live 3D-Projected Swiss Engineering Callout Pins (visible in Cutaway / Copper / Airflow) */}
@@ -1320,8 +1320,8 @@ export function ArchitecturalHeatPump3D({
           >
             <div className="flex items-center gap-2 -translate-x-[5px] -translate-y-1/2">
               <span className="relative flex h-2.5 w-2.5 shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#c57d4b] opacity-55" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#f3f1ec] border border-[#c57d4b]" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] opacity-55" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#f3f1ec] border border-[var(--accent)]" />
               </span>
               <span className="w-5 h-px bg-white/35 shrink-0" />
               <div className="bg-[#0a0b0d]/82 backdrop-blur-md border border-white/15 px-2.5 py-1.5 whitespace-nowrap">
@@ -1342,7 +1342,7 @@ export function ArchitecturalHeatPump3D({
         <button
           type="button"
           onClick={() => resetOrbitRef.current?.()}
-          className="cursor-pointer absolute bottom-3 right-2 z-20 px-3 py-1.5 bg-[#0a0b0d]/80 backdrop-blur-md border border-white/15 hover:border-[#c57d4b] font-mono text-[10px] uppercase tracking-[0.14em] text-[#d6d3cb] hover:text-white transition-colors"
+          className="cursor-pointer absolute bottom-3 right-2 z-20 px-3 py-1.5 bg-[#0a0b0d]/80 backdrop-blur-md border border-white/15 hover:border-[var(--accent)] font-mono text-[10px] uppercase tracking-[0.14em] text-[#d6d3cb] hover:text-white transition-colors"
         >
           Reset Angle
         </button>

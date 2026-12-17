@@ -90,14 +90,14 @@ export function ComfortEstimator({ onLockEstimate }: ComfortEstimatorProps) {
   return (
     <section
       id="estimator"
-      className="relative bg-[#120f0d] text-[#f3f1ec] py-24 sm:py-32 border-t border-[#2d241e] overflow-hidden"
+      className="relative bg-[var(--est-bg)] text-[#f3f1ec] py-24 sm:py-32 border-t border-[var(--est-border-soft)] overflow-hidden transition-colors duration-700"
     >
-      {/* Subtle architectural warm bronze studio ambiance */}
+      {/* Subtle architectural warm-bronze / cool-arctic ambiance */}
       <div
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 transition-all duration-700"
         style={{
           background:
-            'radial-gradient(ellipse 65% 55% at 22% 35%, rgba(168, 102, 56, 0.11) 0%, rgba(18, 15, 13, 0) 70%)',
+            'radial-gradient(ellipse 65% 55% at 22% 35%, var(--est-glow) 0%, transparent 70%)',
         }}
       />
 
@@ -105,7 +105,7 @@ export function ComfortEstimator({ onLockEstimate }: ComfortEstimatorProps) {
         {/* Header */}
         <div className="grid lg:grid-cols-12 gap-6 mb-14">
           <div className="lg:col-span-3">
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#c98b5b]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--accent-light)] transition-colors duration-500">
               04 / Sizing Estimator
             </span>
           </div>
@@ -113,29 +113,29 @@ export function ComfortEstimator({ onLockEstimate }: ComfortEstimatorProps) {
             <RevealMask>
               <h2 className="text-3xl sm:text-5xl font-normal tracking-[-0.03em] leading-[1.06] text-[#f3f1ec]">
                 Preliminary Load{' '}
-                <span className="font-serif italic text-[#dfc6b0]">&amp; Savings Brief.</span>
+                <span className="font-serif italic text-[#d8d3cc]">&amp; Savings Brief.</span>
               </h2>
             </RevealMask>
-            <p className="text-sm text-[#b3a598] max-w-sm font-light leading-relaxed">
+            <p className="text-sm text-[#ada69f] max-w-sm font-light leading-relaxed">
               Configure your home size and goals below to preview estimated capacity and annual
               savings in real time.
             </p>
           </div>
         </div>
 
-        {/* Structured Warm-Espresso Configurator Panel + Alabaster Spec Sheet */}
+        {/* Structured Control Panel + Alabaster Spec Sheet */}
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          {/* Left Warm Architectural Walnut/Espresso Control Panel */}
-          <div className="lg:col-span-7 bg-[#1b1613] border border-[#352b23] p-6 sm:p-9 space-y-10 flex flex-col justify-between">
+          {/* Left Adaptive Control Panel (Warm Walnut in HEAT / Deep Slate in COOL) */}
+          <div className="lg:col-span-7 bg-[var(--est-panel)] border border-[var(--est-border)] p-6 sm:p-9 space-y-10 flex flex-col justify-between transition-colors duration-700">
             {/* Step 01: Conditioned Area Slider */}
             <div className="space-y-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#322820] pb-4">
-                <label className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#c98b5b]">
+              <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--est-border-soft)] pb-4">
+                <label className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent-light)] transition-colors duration-500">
                   01 / Conditioned Living Area
                 </label>
                 <div className="font-mono text-2xl sm:text-3xl text-[#f7f3ee]">
                   <AnimatedNumber value={sqft} />{' '}
-                  <span className="text-xs uppercase text-[#a89a8e]">sq ft</span>
+                  <span className="text-xs uppercase text-[#a6a098]">sq ft</span>
                 </div>
               </div>
 
@@ -149,10 +149,10 @@ export function ComfortEstimator({ onLockEstimate }: ComfortEstimatorProps) {
                   onChange={(e) => setSqft(Number(e.target.value))}
                   className="editorial-range"
                   style={{
-                    background: `linear-gradient(to right, #c57d4b 0%, #c57d4b ${sliderPercent}%, #362c24 ${sliderPercent}%, #362c24 100%)`,
+                    background: `linear-gradient(to right, var(--accent) 0%, var(--accent) ${sliderPercent}%, var(--est-track) ${sliderPercent}%, var(--est-track) 100%)`,
                   }}
                 />
-                <div className="flex justify-between font-mono text-[10px] text-[#94867a] uppercase tracking-[0.12em] mt-3">
+                <div className="flex justify-between font-mono text-[10px] text-[#948d86] uppercase tracking-[0.12em] mt-3">
                   <span>900 sq ft</span>
                   <span>2,700 sq ft</span>
                   <span>4,500 sq ft</span>
@@ -161,7 +161,7 @@ export function ComfortEstimator({ onLockEstimate }: ComfortEstimatorProps) {
 
               {/* Quick size presets */}
               <div className="flex flex-wrap items-center gap-2 pt-1">
-                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8d7f73] mr-1">
+                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8d867f] mr-1">
                   Quick Select:
                 </span>
                 {SQFT_PRESETS.map((presetSqft) => {
@@ -171,10 +171,10 @@ export function ComfortEstimator({ onLockEstimate }: ComfortEstimatorProps) {
                       key={presetSqft}
                       type="button"
                       onClick={() => setSqft(presetSqft)}
-                      className={`cursor-pointer px-2.5 py-1 font-mono text-[11px] border transition-colors ${
+                      className={`cursor-pointer px-2.5 py-1 font-mono text-[11px] border transition-colors duration-300 ${
                         isMatch
-                          ? 'bg-[#c57d4b]/25 border-[#d48b57] text-[#fff6ec]'
-                          : 'bg-[#241e19] border-[#3a2f26] text-[#b5a79b] hover:border-[#8f5e3b] hover:text-[#f3f1ec]'
+                          ? 'bg-[var(--accent-tint)] border-[var(--accent-light)] text-[#fffaf4]'
+                          : 'bg-[var(--est-card)] border-[var(--est-border)] text-[#b8b1a9] hover:border-[var(--accent)] hover:text-[#f3f1ec]'
                       }`}
                     >
                       {presetSqft.toLocaleString()}
@@ -186,7 +186,7 @@ export function ComfortEstimator({ onLockEstimate }: ComfortEstimatorProps) {
 
             {/* Step 02: Target System */}
             <div className="space-y-4">
-              <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#c98b5b]">
+              <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent-light)] transition-colors duration-500">
                 02 / Target System
               </div>
               <div className="grid sm:grid-cols-3 gap-3.5">
@@ -203,10 +203,15 @@ export function ComfortEstimator({ onLockEstimate }: ComfortEstimatorProps) {
                       whileHover={{ y: -2 }}
                       whileTap={{ scale: 0.985 }}
                       onClick={() => setGoal(opt.id as UpgradeGoal)}
+                      style={
+                        active
+                          ? { boxShadow: '0 8px 28px var(--accent-deep-shadow)' }
+                          : undefined
+                      }
                       className={`cursor-pointer relative text-left p-5 border transition-all duration-300 ${
                         active
-                          ? 'bg-[#8d542e] text-[#fffaf4] border-[#d99563] shadow-[0_8px_28px_rgba(141,84,46,0.32)]'
-                          : 'bg-[#241e19] text-[#e6dfd7] border-[#3d3229] hover:border-[#8c5a37] hover:bg-[#2a231d]'
+                          ? 'bg-[var(--accent-deep)] text-[#fffaf4] border-[var(--accent-light)]'
+                          : 'bg-[var(--est-card)] text-[#e6dfd7] border-[var(--est-border)] hover:border-[var(--accent)] hover:bg-[var(--est-card-hover)]'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -214,8 +219,8 @@ export function ComfortEstimator({ onLockEstimate }: ComfortEstimatorProps) {
                         <span
                           className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 border transition-colors ${
                             active
-                              ? 'bg-[#f3f1ec] border-[#f3f1ec] text-[#6e3e1e]'
-                              : 'border-[#5c4d41] bg-transparent'
+                              ? 'bg-[#f3f1ec] border-[#f3f1ec] text-[var(--accent-deep)]'
+                              : 'border-white/25 bg-transparent'
                           }`}
                         >
                           {active && <Check className="w-2.5 h-2.5 stroke-[3]" />}
@@ -223,7 +228,7 @@ export function ComfortEstimator({ onLockEstimate }: ComfortEstimatorProps) {
                       </div>
                       <div
                         className={`text-[11px] mt-2 font-mono ${
-                          active ? 'text-[#f4dcc8]' : 'text-[#a39487]'
+                          active ? 'text-[var(--accent-sub-on-deep)]' : 'text-[#9e968f]'
                         }`}
                       >
                         {opt.sub}
@@ -236,7 +241,7 @@ export function ComfortEstimator({ onLockEstimate }: ComfortEstimatorProps) {
 
             {/* Step 03: Existing Equipment */}
             <div className="space-y-4">
-              <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#c98b5b]">
+              <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent-light)] transition-colors duration-500">
                 03 / Existing Setup
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -256,13 +261,13 @@ export function ComfortEstimator({ onLockEstimate }: ComfortEstimatorProps) {
                       onClick={() => setCurrentSystem(opt.id as CurrentSystem)}
                       className={`cursor-pointer px-3.5 py-3.5 border text-left text-xs font-mono tracking-[0.03em] transition-all duration-300 flex items-center gap-2 ${
                         active
-                          ? 'bg-[#36261b] text-[#fff6ec] border-[#d48b57]'
-                          : 'bg-[#241e19] text-[#c9bfb4] border-[#3d3229] hover:border-[#8c5a37] hover:text-[#f3f1ec]'
+                          ? 'bg-[var(--accent-tint)] text-[#fffaf4] border-[var(--accent-light)]'
+                          : 'bg-[var(--est-card)] text-[#c8c0b8] border-[var(--est-border)] hover:border-[var(--accent)] hover:text-[#f3f1ec]'
                       }`}
                     >
                       <span
                         className={`w-1.5 h-1.5 rounded-full shrink-0 transition-colors ${
-                          active ? 'bg-[#e39b66]' : 'bg-[#5c4d41]'
+                          active ? 'bg-[var(--accent-light)]' : 'bg-white/25'
                         }`}
                       />
                       <span className="leading-tight">{opt.label}</span>
@@ -277,21 +282,21 @@ export function ComfortEstimator({ onLockEstimate }: ComfortEstimatorProps) {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.7 }}
-            className="lg:col-span-5 bg-[#f4f0e8] text-[#171412] border-t-[3px] border-[#a86437] p-8 sm:p-10 flex flex-col justify-between space-y-7 shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+            className="lg:col-span-5 bg-[#f4f0e8] text-[#171412] border-t-[3px] border-[var(--accent)] p-8 sm:p-10 flex flex-col justify-between space-y-7 shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-colors duration-500"
           >
             <div className="space-y-6">
               <div className="flex items-center justify-between border-b border-[#d5cbc0] pb-4">
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7a6352] block">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent-text-muted)] block transition-colors duration-500">
                     Preliminary Engineering Brief
                   </span>
                   <span className="text-sm font-medium text-[#171412] mt-1 block">
                     {calc.systemTier}
                   </span>
                 </div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8d542e] font-medium">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent-text-dark)] font-medium transition-colors duration-500">
                   {calc.shortGoalLabel}
                 </span>
               </div>
@@ -314,9 +319,9 @@ export function ComfortEstimator({ onLockEstimate }: ComfortEstimatorProps) {
                   <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7a6d62]">
                     Est. Annual Savings
                   </div>
-                  <div className="text-3xl sm:text-4xl font-normal tracking-[-0.03em] text-[#8f4e22]">
+                  <div className="text-3xl sm:text-4xl font-normal tracking-[-0.03em] text-[var(--accent-text-dark)] transition-colors duration-500">
                     <AnimatedNumber value={calc.savingsLow} prefix="$" />
-                    <span className="text-lg text-[#a86a3d]">+</span>
+                    <span className="text-lg opacity-75">+</span>
                   </div>
                   <div className="font-mono text-[11px] text-[#6d6157]">
                     Up to <AnimatedNumber value={calc.savingsHigh} prefix="$" suffix="/yr*" />
@@ -324,8 +329,8 @@ export function ComfortEstimator({ onLockEstimate }: ComfortEstimatorProps) {
                 </div>
               </div>
 
-              <div className="bg-[#eae3d7] border-l-2 border-[#a86437] p-4 space-y-1">
-                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#7a5236]">
+              <div className="bg-[var(--accent-note-bg)] border-l-2 border-[var(--accent)] p-4 space-y-1 transition-colors duration-500">
+                <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent-text-dark)] transition-colors duration-500">
                   Efficiency &amp; Rebate Note
                 </div>
                 <p className="text-[13.5px] text-[#2c2520] leading-relaxed">{calc.incentive}</p>

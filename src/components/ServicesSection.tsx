@@ -57,7 +57,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                     <motion.span
                       layoutId="activeServiceRail"
                       transition={{ type: 'spring', stiffness: 350, damping: 32 }}
-                      className="absolute left-0 top-0 bottom-0 w-[2.5px] bg-[#c57d4b]"
+                      className="absolute left-0 top-0 bottom-0 w-[2.5px] bg-[var(--accent)] transition-colors duration-500"
                     />
                   )}
 
@@ -65,7 +65,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                     <div className="flex items-baseline gap-5 sm:gap-8">
                       <span
                         className={`font-mono text-xs transition-colors duration-300 ${
-                          isOpen ? 'text-[#b56d3b]' : 'text-[#7c776e]'
+                          isOpen ? 'text-[var(--accent-text-dark)]' : 'text-[#7c776e]'
                         }`}
                       >
                         {service.index}
@@ -131,7 +131,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                               e.stopPropagation()
                               onSelectService(service.title)
                             }}
-                            className="group/btn cursor-pointer inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#111214] border-b border-[#111214] pb-1 hover:text-[#b56d3b] hover:border-[#b56d3b] transition-colors"
+                            className="group/btn cursor-pointer inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#111214] border-b border-[#111214] pb-1 hover:text-[var(--accent-text-dark)] hover:border-[var(--accent-text-dark)] transition-colors"
                           >
                             <span>Request Free Estimate</span>
                             <KineticArrow className="w-3.5 h-3.5" />

@@ -34,7 +34,10 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0b0d] text-[#f3f1ec]">
+    <div
+      data-thermal={mode}
+      className="min-h-screen bg-[#0a0b0d] text-[#f3f1ec] transition-colors duration-500"
+    >
       <ScrollProgressBar />
       <AmbientLightBeam />
       <Navbar onOpenEstimate={handleOpenEstimate} />
