@@ -28,6 +28,15 @@ export function Footer() {
               {COMPANY.addressLine1}, {COMPANY.addressLine2}
             </span>
             <a
+              href={COMPANY.googleMaps}
+              target="_blank"
+              rel="noreferrer"
+              className="group inline-flex items-center gap-1.5 text-[#d6d3cb] hover:text-[var(--accent-light)] transition-colors"
+            >
+              <span>Google {COMPANY.googleRating} ★ ({COMPANY.googleReviewCount})</span>
+              <KineticArrow className="w-3.5 h-3.5" />
+            </a>
+            <a
               href={COMPANY.instagram}
               target="_blank"
               rel="noreferrer"

@@ -223,25 +223,6 @@ export function CraftsmanshipGallery() {
             )
           })}
         </div>
-
-        {/* Bottom Standards Summary Bar */}
-        <div className="mt-14 pt-8 border-t border-white/[0.09] grid grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            { value: '$0', label: 'Free On-Site Estimates' },
-            { value: 'WA L&I', label: 'Licensed #TRUETHL755NA' },
-            { value: 'Mastic', label: 'Airtight Duct Sealing' },
-            { value: 'Digital', label: 'Verified Refrigerant Charge' },
-          ].map((stat) => (
-            <div key={stat.label} className="group/stat">
-              <div className="font-mono text-2xl sm:text-3xl font-normal text-[#f3f1ec] group-hover/stat:text-[var(--accent-light)] transition-colors duration-300">
-                {stat.value}
-              </div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8d8a84] mt-1.5">
-                {stat.label}
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
 
       {/* Full-Screen Architectural Lightbox Modal */}

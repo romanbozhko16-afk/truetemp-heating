@@ -7,6 +7,7 @@ import { ServicesSection } from './components/ServicesSection'
 import { CraftsmanshipGallery } from './components/CraftsmanshipGallery'
 import { ComfortEstimator } from './components/ComfortEstimator'
 import { ProcessAndArea } from './components/ProcessAndArea'
+import { ReviewsSection } from './components/ReviewsSection'
 import { ContactSection } from './components/ContactSection'
 import { EstimateModal } from './components/EstimateModal'
 import { Footer } from './components/Footer'
@@ -57,6 +58,7 @@ export default function App() {
         <CraftsmanshipGallery />
         <ComfortEstimator onLockEstimate={handleLockEstimator} />
         <ProcessAndArea />
+        <ReviewsSection />
         <ContactSection prefillService={selectedService} prefillSummary={estimateSummary} />
       </main>
 

@@ -13,6 +13,9 @@ export const COMPANY = {
   ubi: 'UBI 605 859 448',
   instagram: 'https://www.instagram.com/truetemp_heating',
   instagramHandle: '@truetemp_heating',
+  googleMaps: 'https://maps.app.goo.gl/41QrMTvM3oDkbUq79',
+  googleRating: '5.0',
+  googleReviewCount: 27,
   serviceAreas: [
     { city: 'Maple Valley', distance: 'Local HQ' },
     { city: 'Covington', distance: '10 min' },
@@ -124,6 +127,57 @@ export const SERVICES: ServiceItem[] = [
       { label: 'Efficiency', value: 'Peak Coil Performance' },
       { label: 'Schedule', value: 'Spring & Fall Visits' },
     ],
+  },
+]
+
+export interface ReviewItem {
+  id: string
+  author: string
+  badge: string
+  serviceTag: string
+  quote: string
+}
+
+export const REVIEWS: ReviewItem[] = [
+  {
+    id: 'adam-kress',
+    author: 'Adam Kress',
+    badge: 'Verified Google Review',
+    serviceTag: 'A/C Repair',
+    quote:
+      'Honest pricing and zero pressure to upsell. They fixed our air conditioner quickly and left the work area cleaner than they found it. Five stars all the way! I would definitely use this team again.',
+  },
+  {
+    id: 'connor',
+    author: 'Connor',
+    badge: 'Google Local Guide',
+    serviceTag: 'Heat Pump Service',
+    quote:
+      'They did an amazing job finding and fixing the problems with our heat pump. Took the time to make sure everything was working correctly. We will make sure to call them again next time we need HVAC work.',
+  },
+  {
+    id: 'tom-neal',
+    author: 'Tom Neal',
+    badge: 'Verified Google Review',
+    serviceTag: 'New A/C Installation',
+    quote:
+      'Fast, professional and high quality service. Many thanks to Roman and Victor for installing a new AC unit and getting us up and running on the thermostat app. Highly recommend.',
+  },
+  {
+    id: 'tania-brumar',
+    author: 'Tania Brumar',
+    badge: 'Verified Google Review',
+    serviceTag: 'Residential HVAC',
+    quote:
+      'Finally found an honest and reliable HVAC company. TrueTemp Heating really listens to their customers and delivers top-quality work. From the first call to the final result, everything was perfect.',
+  },
+  {
+    id: 'viktor-olenich',
+    author: 'Viktor Olenich',
+    badge: 'Verified Google Review',
+    serviceTag: 'Motor Repair',
+    quote:
+      'Great to work with TrueTemp Heating. We had a motor give out recently and the crew was incredibly responsive and easy to work with. They were able to explain the problem and what exactly needed to be done to fix the unit. Huge thanks to Roman.',
   },
 ]
 

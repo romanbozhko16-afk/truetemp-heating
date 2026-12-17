@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { label: 'Services', href: '#services' },
   { label: 'Craft', href: '#craft' },
   { label: 'Estimator', href: '#estimator' },
+  { label: 'Reviews', href: '#reviews' },
   { label: 'Contact', href: '#contact' },
 ]
 

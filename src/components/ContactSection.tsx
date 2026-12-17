@@ -70,7 +70,7 @@ export function ContactSection({ prefillService, prefillSummary }: ContactSectio
           {/* Left Editorial Contact Header */}
           <div className="lg:col-span-5 space-y-8">
             <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8d8a84]">
-              07 / Contact Us
+              08 / Contact Us
             </span>
 
             <RevealMask>

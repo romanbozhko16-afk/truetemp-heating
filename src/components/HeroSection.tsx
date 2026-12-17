@@ -129,9 +129,18 @@ export function HeroSection({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.9, delay: 0.35 }}
-            className="pt-4 border-t border-white/[0.08] font-mono text-[10px] uppercase tracking-[0.16em] text-[#75726c]"
+            className="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[#75726c]"
           >
-            Heat Pumps · A/C · Ductwork · Install, Service &amp; Free Estimates
+            <span>Heat Pumps · A/C · Ductwork</span>
+            <a
+              href="#reviews"
+              className="inline-flex items-center gap-1.5 text-[#c8c4bc] hover:text-[var(--accent-light)] transition-colors"
+            >
+              <span className="text-[var(--accent)]">★★★★★</span>
+              <span>
+                {COMPANY.googleRating} ({COMPANY.googleReviewCount} Google Reviews)
+              </span>
+            </a>
           </motion.div>
         </div>
 
