@@ -64,7 +64,7 @@ export function ContactSection({ prefillService, prefillSummary }: ContactSectio
     'w-full bg-transparent border-b border-white/20 py-3.5 text-[15px] text-[#f3f1ec] placeholder:text-[#5c5a55] focus:outline-none focus:border-[var(--accent)] transition-colors duration-300'
 
   return (
-    <section id="contact" className="bg-[#0a0b0d] text-[#f3f1ec] py-24 sm:py-32">
+    <section id="contact" className="chapter-section bg-[#0a0b0d] text-[#f3f1ec] py-24 sm:py-32">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10">
         <div className="grid lg:grid-cols-12 gap-14 lg:gap-16 items-start">
           {/* Left Editorial Contact Header */}

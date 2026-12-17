@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Minus, Plus, Flame, Snowflake } from 'lucide-react'
+import { Minus, Plus, Flame, Snowflake, ArrowDown } from 'lucide-react'
 import {
   ArchitecturalHeatPump3D,
   type ThermalMode,
@@ -49,7 +49,10 @@ export function HeroSection({
   }
 
   return (
-    <section className="relative min-h-screen bg-[#0a0b0d] text-[#f3f1ec] flex items-center pt-24 pb-12 lg:pt-28 lg:pb-14 overflow-hidden">
+    <section
+      id="hero"
+      className="chapter-section relative min-h-screen bg-[#0a0b0d] text-[#f3f1ec] flex items-center pt-24 pb-12 lg:pt-28 lg:pb-16 overflow-hidden"
+    >
       {/* Subtle physical studio radial light behind 3D subject */}
       <div
         className="pointer-events-none absolute inset-0 transition-all duration-700"
@@ -290,6 +293,15 @@ export function HeroSection({
           </motion.div>
         </div>
       </div>
+
+      {/* Subtle Scroll Down Chapter Cue */}
+      <a
+        href="#philosophy"
+        className="hidden lg:inline-flex items-center gap-2 absolute bottom-4 left-10 z-20 font-mono text-[10px] uppercase tracking-[0.18em] text-[#75726c] hover:text-[var(--accent-light)] transition-colors group"
+      >
+        <span>01 / Philosophy</span>
+        <ArrowDown className="w-3 h-3 transition-transform duration-300 group-hover:translate-y-0.5" />
+      </a>
     </section>
   )
 }

@@ -90,7 +90,7 @@ export function ComfortEstimator({ onLockEstimate }: ComfortEstimatorProps) {
   return (
     <section
       id="estimator"
-      className="relative bg-[var(--est-bg)] text-[#f3f1ec] py-24 sm:py-32 border-t border-[var(--est-border-soft)] overflow-hidden transition-colors duration-700"
+      className="chapter-section relative bg-[var(--est-bg)] text-[#f3f1ec] py-24 sm:py-32 border-t border-[var(--est-border-soft)] overflow-hidden transition-colors duration-700"
     >
       {/* Subtle architectural warm-bronze / cool-arctic ambiance */}
       <div

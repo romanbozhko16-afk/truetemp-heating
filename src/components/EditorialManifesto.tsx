@@ -21,7 +21,7 @@ const PRINCIPLES = [
 
 export function EditorialManifesto() {
   return (
-    <section id="philosophy" className="bg-[#f3f1ec] text-[#111214] py-24 sm:py-32">
+    <section id="philosophy" className="chapter-section bg-[#f3f1ec] text-[#111214] py-24 sm:py-32">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10">
         {/* Top Editorial Intro Row with clear headline matching every other section */}
         <div className="grid lg:grid-cols-12 gap-8 pb-16 border-b border-[#dad5cb]">

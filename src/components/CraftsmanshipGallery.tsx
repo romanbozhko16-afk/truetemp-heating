@@ -93,7 +93,7 @@ export function CraftsmanshipGallery() {
   const activePlate = activeIndex !== null ? CRAFT_PLATES[activeIndex] : null
 
   return (
-    <section id="craft" className="bg-[#111214] text-[#f3f1ec] py-24 sm:py-32">
+    <section id="craft" className="chapter-section bg-[#111214] text-[#f3f1ec] py-24 sm:py-32">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10">
         {/* Section Header */}
         <div className="grid lg:grid-cols-12 gap-6 mb-16 pb-10 border-b border-white/[0.09]">

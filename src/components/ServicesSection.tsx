@@ -14,7 +14,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
   return (
     <section
       id="services"
-      className="bg-[#f3f1ec] text-[#111214] pb-28 sm:pb-36 border-t border-[#dad5cb]"
+      className="chapter-section bg-[#f3f1ec] text-[#111214] pb-28 sm:pb-36 border-t border-[#dad5cb]"
     >
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10 pt-24 sm:pt-28">
         {/* Header */}

@@ -12,6 +12,7 @@ import { ContactSection } from './components/ContactSection'
 import { EstimateModal } from './components/EstimateModal'
 import { Footer } from './components/Footer'
 import { ScrollProgressBar, AmbientLightBeam } from './components/MotionPrimitives'
+import { ChapterRail } from './components/ChapterRail'
 import type { ThermalMode, CameraPreset } from './components/ArchitecturalHeatPump3D'
 
 export default function App() {
@@ -41,6 +42,7 @@ export default function App() {
     >
       <ScrollProgressBar />
       <AmbientLightBeam />
+      <ChapterRail />
       <Navbar onOpenEstimate={handleOpenEstimate} />
 
       <main>

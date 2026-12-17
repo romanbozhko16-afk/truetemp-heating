@@ -62,11 +62,24 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  /* Soft magnetic section alignment on desktop pointers without hijacking long sections */
+  @media (min-width: 1024px) and (pointer: fine) {
+    html {
+      scroll-snap-type: y proximity;
+    }
   }
 
   body {
     overflow-x: hidden;
   }
+}
+
+.chapter-section {
+  scroll-snap-align: start;
+  scroll-margin-top: 0px;
 }
 
 /* Custom tactile architectural range input synced with HEAT/COOL accent */

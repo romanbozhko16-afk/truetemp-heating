@@ -20,7 +20,7 @@ export function ReviewsSection() {
   return (
     <section
       id="reviews"
-      className="bg-[#111214] text-[#f3f1ec] py-24 sm:py-32 border-t border-white/[0.08]"
+      className="chapter-section bg-[#111214] text-[#f3f1ec] py-24 sm:py-32 border-t border-white/[0.08]"
     >
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10">
         {/* Header */}

@@ -4,7 +4,7 @@ import { KineticArrow, RevealMask } from './MotionPrimitives'
 
 export function ProcessAndArea() {
   return (
-    <section id="process" className="bg-[#f3f1ec] text-[#111214] py-24 sm:py-32">
+    <section id="process" className="chapter-section bg-[#f3f1ec] text-[#111214] py-24 sm:py-32">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10 space-y-24">
         {/* 4-Step Workflow with organic hover lines */}
         <div>
