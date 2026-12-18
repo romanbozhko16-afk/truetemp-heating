@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
 import { COMPANY } from '../data/company'
 import { MagneticButton, KineticRightArrow } from './MotionPrimitives'
+import { submitLead } from '../utils/submitLead'
 
 interface EstimateModalProps {
   open: boolean
@@ -23,10 +24,12 @@ export function EstimateModal({
   const [notes, setNotes] = useState(initialSummary || '')
   const [done, setDone] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [errorMsg, setErrorMsg] = useState<string | null>(null)
 
   useEffect(() => {
     if (open) {
       setDone(false)
+      setErrorMsg(null)
       if (initialService) setService(initialService)
       if (initialSummary) setNotes(initialSummary)
     }
@@ -97,22 +100,25 @@ export function EstimateModal({
                 onSubmit={async (e) => {
                   e.preventDefault()
                   setSubmitting(true)
+                  setErrorMsg(null)
                   const formData = new FormData(e.currentTarget)
-                  const encoded = new URLSearchParams()
-                  formData.forEach((value, key) => {
-                    encoded.append(key, String(value))
+                  const botField = String(formData.get('bot-field') || '')
+
+                  const result = await submitLead({
+                    formName: 'quick-estimate',
+                    subject: `New Quick Estimate: ${service} (${name})`,
+                    name,
+                    phone,
+                    service,
+                    message: notes,
+                    botField,
                   })
-                  try {
-                    await fetch('/__forms.html', {
-                      method: 'POST',
-                      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                      body: encoded.toString(),
-                    })
-                  } catch {
-                    // Local dev preview fallback
-                  } finally {
-                    setSubmitting(false)
+
+                  setSubmitting(false)
+                  if (result.ok) {
                     setDone(true)
+                  } else {
+                    setErrorMsg(result.error || 'Could not send right now. Please call (206) 510-5497.')
                   }
                 }}
                 className="space-y-6"
@@ -208,6 +214,12 @@ export function EstimateModal({
                     className={`${fieldClass} resize-none`}
                   />
                 </div>
+
+                {errorMsg && (
+                  <p className="text-xs font-mono text-red-700 border-l-2 border-red-600 pl-3">
+                    {errorMsg}
+                  </p>
+                )}
 
                 <div className="w-full">
                   <MagneticButton

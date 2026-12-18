@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Copy, Check } from 'lucide-react'
 import { COMPANY } from '../data/company'
 import { MagneticButton, KineticRightArrow, RevealMask } from './MotionPrimitives'
+import { submitLead } from '../utils/submitLead'
 
 interface ContactSectionProps {
   prefillService: string
@@ -17,6 +18,7 @@ export function ContactSection({ prefillService, prefillSummary }: ContactSectio
   const [message, setMessage] = useState(prefillSummary || '')
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [copiedPhone, setCopiedPhone] = useState(false)
 
   const handleCopyPhone = async () => {
@@ -40,23 +42,29 @@ export function ContactSection({ prefillService, prefillSummary }: ContactSectio
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setSubmitting(true)
+    setErrorMsg(null)
+
     const formData = new FormData(e.currentTarget)
-    const encoded = new URLSearchParams()
-    formData.forEach((value, key) => {
-      encoded.append(key, String(value))
+    const botField = String(formData.get('bot-field') || '')
+
+    const result = await submitLead({
+      formName: 'contact-estimate',
+      subject: `New Free Estimate: ${service} (${firstName} ${lastName})`,
+      name: `${firstName} ${lastName}`.trim(),
+      firstName,
+      lastName,
+      phone,
+      email,
+      service,
+      message,
+      botField,
     })
 
-    try {
-      await fetch('/__forms.html', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: encoded.toString(),
-      })
-    } catch {
-      // Local dev preview without Netlify runtime still shows confirmation cleanly
-    } finally {
-      setSubmitting(false)
+    setSubmitting(false)
+    if (result.ok) {
       setSubmitted(true)
+    } else {
+      setErrorMsg(result.error || 'Could not send right now. Please call (206) 510-5497.')
     }
   }
 
@@ -285,6 +293,12 @@ export function ContactSection({ prefillService, prefillSummary }: ContactSectio
                     className={`${inputClass} resize-none`}
                   />
                 </div>
+
+                {errorMsg && (
+                  <p className="text-xs font-mono text-red-400 border-l-2 border-red-400 pl-3">
+                    {errorMsg}
+                  </p>
+                )}
 
                 <div className="pt-2">
                   <MagneticButton
