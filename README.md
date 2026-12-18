@@ -1,14 +1,39 @@
-# Truetemp Heating LLC
+# Truetemp Heating LLC — Architectural HVAC Web Experience
 
-Architectural website for **Truetemp Heating LLC** (Maple Valley, WA) built with React, TypeScript, Tailwind CSS v4, Framer Motion, and Three.js (WebGL).
+**Live Production Site:** [https://truetempheating.com](https://truetempheating.com)  
+**Client:** Truetemp Heating LLC (Licensed WA HVAC Contractor `#TRUETHL755NA`, Maple Valley & King County, WA)
 
-## Features
+A custom-engineered production website built to replace a generic template with a high-craft, interactive digital showroom for a Pacific Northwest residential HVAC contractor.
 
-- **Interactive 3D Inverter Heat Pump (Three.js / WebGL):** Studio PBR lighting, brushed metallic textures, 44-fin aluminum/copper heat exchanger, variable-speed scroll compressor, GLSL laminar airflow ribbons, live chassis OLED display, 4 cinematic camera presets (`Exterior`, `Cutaway`, `Copper Core`, `Airflow`), live 3D engineering callouts, and `Heat / Cool` + setpoint controls.
-- **Interactive PNW Sizing & Savings Estimator:** Calculates preliminary tonnage, BTU/hr capacity, system tier, and estimated annual savings, then passes the configuration directly into the booking form.
-- **Editorial Service Showcase:** Full-spectrum HVAC disciplines (`Heat Pump Installation`, `Air Conditioning`, `Ductwork & Indoor Air Quality`, `Diagnostics & Repair`, `Preventative Maintenance`) with unique architectural photography and specs.
-- **Netlify-Ready Out of the Box:** Pre-configured `netlify.toml` (build settings, legacy URL 301 redirects for `/home` and `/contact-us`, SPA fallback, security & cache headers) and **Netlify Forms** static skeletons (`public/__forms.html`) with honeypot spam protection.
-- **Local SEO:** Includes `HVACBusiness` Schema.org JSON-LD and OpenGraph metadata.
+---
+
+## Highlights & Engineering Decisions
+
+- **Interactive Studio 3D Inverter Heat Pump (Three.js / WebGL):**
+  - Custom procedural studio HDRI softbox lighting, brushed metallic roughness/bump textures, and soft contact shadows.
+  - Detailed internal geometry: 44-fin instanced aluminum/copper heat exchanger, 5-blade swept axial impeller, variable-speed scroll compressor with accumulator and finned inverter PCB, live chassis OLED display, and custom GLSL laminar airflow ribbons.
+  - 4 smooth camera presets (`01 Exterior`, `02 Cutaway`, `03 Copper Core`, `04 Airflow`) with live 3D-projected engineering callout pins and 360-degree drag orbit.
+- **Dynamic Thermal Design System (`HEAT` / `COOL`):**
+  - Toggling `Heat` or `Cool` on the 3D unit smoothly shifts both the WebGL thermal lighting/airflow and the entire site's CSS custom property accent system between warm brushed bronze and cool arctic slate.
+- **Interactive PNW Sizing & Savings Estimator:**
+  - Calculates preliminary tonnage, BTU/hr capacity, system tier, and estimated annual savings based on home square footage and existing setup, then pre-fills the free estimate form automatically.
+- **Authentic Field Craftsmanship Gallery & Lightbox:**
+  - 5-plate showcase of US residential HVAC work (exterior condenser, garage air handler & mastic-sealed plenum, galvanized trunk ductwork, digital manifold diagnostics, and ductless mini-split) with a keyboard-accessible full-screen lightbox.
+- **Verified Social Proof & Local SEO:**
+  - Native editorial reviews section featuring verified 5.0-star Google customer reviews, Schema.org `HVACBusiness` JSON-LD with `AggregateRating`, OpenGraph metadata, and 301 redirects preserving legacy URLs.
+- **Zero-Cost Production Lead Delivery:**
+  - Dual-path form submission via **Web3Forms** (instant email delivery with `Reply-To` and honeypot spam protection) plus parallel **Netlify Forms** archival backup.
+
+---
+
+## Tech Stack
+
+- **Frontend:** React 19, TypeScript, Vite 6
+- **Styling & Motion:** Tailwind CSS v4, Framer Motion
+- **3D / Shaders:** Three.js (PBR `MeshPhysicalMaterial`, `InstancedMesh`, custom GLSL `ShaderMaterial`)
+- **Hosting & DNS:** Netlify Edge, Netlify DNS, Let's Encrypt HTTPS, Web3Forms
+
+---
 
 ## Local Development
 
@@ -23,10 +48,3 @@ npm run dev
 npm run build
 npm run preview
 ```
-
-## Deploying to Netlify
-
-1. Log in to [Netlify](https://app.netlify.com) and click **Add new project** -> **Import an existing project** -> **GitHub**.
-2. Select this repository. Netlify will automatically read `netlify.toml` (`npm run build`, publish directory `dist`, Node 22).
-3. **Enable Form Submissions:** After the first deploy, open **Project configuration** -> **Forms** -> **Enable form detection**, set up your email notification address, and trigger one **Clear cache and deploy** so Netlify activates `contact-estimate` and `quick-estimate`.
-4. Connect your custom domain (`truetempheating.com`) under **Domain management**.
